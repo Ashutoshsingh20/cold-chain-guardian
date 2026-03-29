@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cold Chain Guardian</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #0066cc, #00ccff);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+            padding: 20px;
+        }
+        .card h2, .card p {
+            margin: 0;
+            padding: 5px 0;
+        }
+        button {
+            background-color: #0066cc;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #005bb5;
+        }
+    </style>
+    <script>
+        async function fetchSummary() {
+            const res = await fetch('/api/dashboard-summary');
+            const summary = await res.json();
+            document.getElementById('summary').innerText = JSON.stringify(summary, null, 2);
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>Cold Chain Guardian Dashboard</h1>
+        <div class="card">
+            <h2>Dashboard Summary</h2>
+            <pre id="summary">Loading...</pre>
+            <button onclick="fetchSummary()">Refresh</button>
+        </div>
+    </div>
+</body>
+</html>
